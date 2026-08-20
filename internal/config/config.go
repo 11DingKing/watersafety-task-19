@@ -230,9 +230,7 @@ func applyEnvOverrides(cfg *Config) {
 		}
 	}
 	if v := os.Getenv("CULTURECAMP_SCHEDULER_TASK_TIMEOUT"); v != "" {
-		if d, err := time.ParseDuration(v); err == nil {
-			cfg.Scheduler.TaskTimeout = d
-		}
+		cfg.Scheduler.TaskTimeout, cfg.Auth.BootstrapError = parseRequiredDuration(v, cfg.Scheduler.TaskTimeout)
 	}
 	if v := os.Getenv("CULTURECAMP_LOGGING_LEVEL"); v != "" {
 		cfg.Logging.Level = v
@@ -259,9 +257,7 @@ func applyEnvOverrides(cfg *Config) {
 		cfg.Auth.StorePath = v
 	}
 	if v := os.Getenv("CULTURECAMP_AUTH_SESSION_TTL"); v != "" {
-		if d, err := time.ParseDuration(v); err == nil {
-			cfg.Auth.SessionTTL = d
-		}
+		cfg.Auth.SessionTTL, cfg.Auth.BootstrapError = parseRequiredDuration(v, cfg.Auth.SessionTTL)
 	}
 	if v := os.Getenv("CULTURECAMP_AUTH_BOOTSTRAP_USERS"); v != "" {
 		var users []AuthBootstrapUser
